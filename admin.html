@@ -61,6 +61,15 @@ small{color:#64748b}
         <label><input id="a-published" type="checkbox" checked style="width:auto"> Terbitkan sekarang</label>
         <button type="submit">Simpan Pengumuman</button>
       </form>
+      
+<div id="announcement-edit-status"
+     style="display:none;padding:12px;margin:10px 0;background:#eff6ff;border-radius:8px;">
+  <strong>Mode Edit Pengumuman</strong>
+  <p>Silakan ubah informasi pengumuman.</p>
+  <button type="button" id="cancel-edit" class="secondary">
+    Batal Edit
+  </button>
+</div>
       <div id="announcements-list"></div>
     </div>
 
@@ -170,6 +179,20 @@ function safe(value) {
   })[char]);
 }
 
+  
+let editingAnnouncementId = null;
+
+function cancelAnnouncementEdit() {
+  editingAnnouncementId = null;
+  $('announcement-form').reset();
+  $('a-published').checked = true;
+  $('announcement-edit-status').style.display = 'none';
+  $('announcement-form').querySelector('button[type="submit"]').textContent =
+    'Simpan Pengumuman';
+}
+
+$('cancel-edit').addEventListener('click', cancelAnnouncementEdit);
+
 async function loadAll() {
   message('Memuat data...');
 
@@ -184,15 +207,27 @@ async function loadAll() {
     return;
   }
 
-  $('announcements-list').innerHTML = '<h3>Daftar Pengumuman</h3>' +
-    (ann.data.length ? ann.data.map(x => `
-      <div class="item">
-        <strong>${safe(x.title)}</strong>
-        <p>${safe(x.body)}</p>
-        <small>${x.is_published ? 'Terbit' : 'Draft'}</small><br>
-        <button class="danger" data-table="announcements" data-id="${safe(x.id)}">Hapus</button>
-      </div>`).join('') : '<small>Belum ada pengumuman.</small>');
+  
+$('announcements-list').innerHTML = '<h3>Daftar Pengumuman</h3>' +
+  (ann.data.length ? ann.data.map(x => `
+    <div class="item">
+      <strong>${safe(x.title)}</strong>
+      <p>${safe(x.body)}</p>
+      <small>${x.is_published ? 'Terbit' : 'Draft'}</small><br>
 
+      <button type="button" class="edit-announcement"
+        data-id="${safe(x.id)}">
+        Edit
+      </button>
+
+      <button type="button" class="danger"
+        data-table="announcements"
+        data-id="${safe(x.id)}">
+        Hapus
+      </button>
+    </div>
+  `).join('') : '<small>Belum ada pengumuman.</small>');
+  
   $('versions-list').innerHTML = '<h3>Daftar Versi</h3>' +
     (ver.data.length ? ver.data.map(x => `
       <div class="item">
@@ -214,21 +249,76 @@ async function loadAll() {
   message('Data berhasil dimuat.', 'green');
 }
 
+$('announcements-list').addEventListener('click', async event => {
+  const button = event.target.closest('.edit-announcement');
+  if (!button) return;
+
+  const { data, error } = await supabase
+    .from('announcements')
+    .select('*')
+    .eq('id', button.dataset.id)
+    .single();
+
+  if (error) {
+    return message('Gagal mengambil pengumuman: ' + error.message);
+  }
+
+  editingAnnouncementId = data.id;
+  $('a-title').value = data.title || '';
+  $('a-body').value = data.body || '';
+  $('a-published').checked = data.is_published;
+
+  $('announcement-edit-status').style.display = 'block';
+  $('announcement-form').querySelector('button[type="submit"]').textContent =
+    'Simpan Perubahan';
+
+  $('announcement-form').scrollIntoView({ behavior: 'smooth' });
+});
+                                            
+
 $('announcement-form').addEventListener('submit', async event => {
   event.preventDefault();
+
   const published = $('a-published').checked;
-  const { error } = await supabase.from('announcements').insert({
+
+  const payload = {
     title: $('a-title').value.trim(),
     body: $('a-body').value.trim(),
     is_published: published,
     published_at: published ? new Date().toISOString() : null
-  });
-  if (error) return message('Gagal menyimpan pengumuman: ' + error.message);
-  event.target.reset();
-  $('a-published').checked = true;
+  };
+
+  let result;
+
+  if (editingAnnouncementId) {
+    result = await supabase
+      .from('announcements')
+      .update(payload)
+      .eq('id', editingAnnouncementId);
+  } else {
+    result = await supabase
+      .from('announcements')
+      .insert(payload);
+  }
+
+    if (result.error) {
+    return message('Gagal menyimpan: ' + result.error.message);
+  }
+
+  const wasEditing = editingAnnouncementId !== null;
+
+  cancelAnnouncementEdit();
+
+  message(
+    wasEditing
+      ? 'Pengumuman berhasil diperbarui.'
+      : 'Pengumuman berhasil ditambahkan.',
+    'green'
+  );
+
   await loadAll();
 });
-
+  
 $('version-form').addEventListener('submit', async event => {
   event.preventDefault();
   const { error } = await supabase.from('app_versions').insert({
