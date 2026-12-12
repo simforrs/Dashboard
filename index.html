@@ -175,9 +175,26 @@ footer{
 </footer>
  
 
-<div id="supabase-status" style="margin:20px;padding:16px;border:1px solid #ccc;border-radius:10px;font-family:Arial;">
-  <strong>TES KONEKSI SUPABASE</strong>
-  <p id="supabase-result">Sedang menguji koneksi...</p>
+
+<div id="public-data" style="margin:20px;font-family:Arial,sans-serif;">
+  <div id="data-status" style="padding:14px;border:1px solid #ccc;border-radius:10px;">
+    Menghubungkan ke database...
+  </div>
+
+  <section style="margin-top:24px;">
+    <h2>📢 Pengumuman</h2>
+    <div id="announcements-list">Memuat pengumuman...</div>
+  </section>
+
+  <section style="margin-top:24px;">
+    <h2>📱 Versi Aplikasi</h2>
+    <div id="versions-list">Memuat versi aplikasi...</div>
+  </section>
+
+  <section style="margin-top:24px;">
+    <h2>📖 Panduan Penggunaan</h2>
+    <div id="guides-list">Memuat panduan...</div>
+  </section>
 </div>
 
 <script type="module">
@@ -186,30 +203,106 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL = 'https://dagmvuzxqioizovrjbcg.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0ue3pkTwaTtGoT-4bIFJeg_rLGQEx1z';
 
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 window.supabaseClient = supabase;
 
-const result = document.getElementById('supabase-result');
+const status = document.getElementById('data-status');
 
-try {
-  const { error } = await supabase
-    .from('app_versions')
-    .select('id')
-    .limit(1);
-
-  if (error) throw error;
-
-  result.textContent = 'BERHASIL! Website terhubung ke Supabase.';
-  result.style.color = 'green';
-} catch (error) {
-  result.textContent = 'GAGAL: ' + error.message;
-  result.style.color = 'red';
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[char]);
 }
- </script>
+
+function showEmpty(id, message) {
+  document.getElementById(id).innerHTML =
+    `<p>${safe(message)}</p>`;
+}
+
+async function loadData() {
+  try {
+    const [announcements, versions, guides] = await Promise.all([
+      supabase.from('announcements')
+        .select('title, body, published_at')
+        .eq('is_published', true)
+        .order('published_at', { ascending: false }),
+
+      supabase.from('app_versions')
+        .select('version, platform, download_url, release_notes, created_at')
+        .eq('is_published', true)
+        .order('created_at', { ascending: false }),
+
+      supabase.from('guides')
+        .select('title, content, sort_order')
+        .eq('is_published', true)
+        .order('sort_order', { ascending: true })
+    ]);
+
+    if (announcements.error) throw announcements.error;
+    if (versions.error) throw versions.error;
+    if (guides.error) throw guides.error;
+
+    status.textContent = 'Terhubung! Informasi berhasil dimuat.';
+    status.style.color = 'green';
+
+    const announcementItems = announcements.data || [];
+    document.getElementById('announcements-list').innerHTML =
+      announcementItems.length
+        ? announcementItems.map(item => `
+          <article style="padding:14px;margin-bottom:12px;border:1px solid #ddd;border-radius:10px;">
+            <h3>${safe(item.title)}</h3>
+            <p>${safe(item.body).replace(/\n/g, '<br>')}</p>
+          </article>
+        `).join('')
+        : '<p>Belum ada pengumuman.</p>';
+
+    const versionItems = versions.data || [];
+    document.getElementById('versions-list').innerHTML =
+      versionItems.length
+        ? versionItems.map(item => {
+          let link = '';
+          try {
+            const url = new URL(item.download_url);
+            if (url.protocol === 'https:') {
+              link = `<p><a href="${safe(url.href)}" target="_blank" rel="noopener noreferrer">Unduh aplikasi</a></p>`;
+            }
+          } catch (_) {}
+
+          return `
+            <article style="padding:14px;margin-bottom:12px;border:1px solid #ddd;border-radius:10px;">
+              <h3>${safe(item.version)}</h3>
+              <p>Platform: ${safe(item.platform)}</p>
+              <p>${safe(item.release_notes)}</p>
+              ${link}
+            </article>
+          `;
+        }).join('')
+        : '<p>Belum ada versi aplikasi yang dipublikasikan.</p>';
+
+    const guideItems = guides.data || [];
+    document.getElementById('guides-list').innerHTML =
+      guideItems.length
+        ? guideItems.map(item => `
+          <article style="padding:14px;margin-bottom:12px;border:1px solid #ddd;border-radius:10px;">
+            <h3>${safe(item.title)}</h3>
+            <p>${safe(item.content).replace(/\n/g, '<br>')}</p>
+          </article>
+        `).join('')
+        : '<p>Belum ada panduan yang dipublikasikan.</p>';
+
+  } catch (error) {
+    status.textContent = 'Gagal memuat data: ' + error.message;
+    status.style.color = 'red';
+  }
+}
+
+loadData();
+   </script>
+ 
  
  
 </body>
