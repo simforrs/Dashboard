@@ -1,199 +1,177 @@
+
 <!DOCTYPE html>
 <html lang="id">
-<head> 
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Forensik LBN | Portal Instalasi</title>
+<meta name="theme-color" content="#03110e">
+<meta name="description" content="FORENSIK SYSTEM - Pusat Data dan Informasi Forensik-RS">
+<title>FORENSIK SYSTEM | Digital Platform</title>
+
 <style>
 :root {
-  --bg:#03110e;
-  --panel:#0a211b;
-  --green:#00e889;
-  --text:#eafff5;
-  --muted:#9bbcaf;
+ --bg:#030e0b;
+ --panel:#0a2119;
+ --green:#00e889;
+ --text:#eafff5;
+ --muted:#9bbcaf;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:radial-gradient(circle at top,#103c2b,var(--bg) 55%);
-  color:var(--text);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#103b29,var(--bg) 65%);
+ color:var(--text);
 }
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:20px 7%;
-  border-bottom:1px solid #14553c;
-  flex-wrap:wrap;
-  gap:15px;
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:20px 7%;
+ border-bottom:1px solid #14553c;
+ flex-wrap:wrap;gap:15px;
 }
-.logo {font-size:22px;font-weight:bold}
-.logo span {color:var(--green)}
-nav a {
-  color:var(--text);
-  text-decoration:none;
-  margin:0 10px;
-  font-size:14px;
+.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--green)}
+nav a{
+ color:var(--text);text-decoration:none;
+ margin:0 10px;font-size:14px;
 }
-.hero {
-  text-align:center;
-  padding:85px 20px 65px;
+nav a:hover{color:var(--green)}
+.hero{text-align:center;padding:85px 20px 65px}
+.status{
+ display:inline-block;padding:9px 17px;
+ border:1px solid #087a4d;border-radius:30px;
+ color:var(--green);font-size:12px;
 }
-.hero small {color:var(--green);letter-spacing:3px}
-h1 {font-size:clamp(34px,6vw,58px);margin:18px 0}
-h1 span {color:var(--green)}
-.hero p {color:var(--muted);line-height:1.8}
-.status {
-  display:inline-block;
-  padding:8px 16px;
-  border:1px solid #087a4d;
-  border-radius:30px;
-  color:var(--green);
-  font-size:12px;
+h1{font-size:clamp(35px,6vw,60px);margin:22px 0 10px}
+h1 span{color:var(--green)}
+.hero h3{font-weight:normal}
+.hero p{color:var(--muted);line-height:1.8}
+.container{max-width:1100px;margin:auto;padding:20px}
+.section-title{
+ text-align:center;color:var(--green);
+ margin:55px 0 25px;letter-spacing:2px;
 }
-.container {max-width:1100px;margin:auto;padding:20px}
-.cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:20px;
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
 }
-.card {
-  background:linear-gradient(145deg,#102b22,#061610);
-  border:1px solid #126341;
-  border-radius:16px;
-  padding:26px;
-  box-shadow:0 0 18px #00e87912;
+.card{
+ background:linear-gradient(145deg,#102c22,#061610);
+ border:1px solid #126341;border-radius:16px;
+ padding:26px;transition:.25s;
+ box-shadow:0 0 18px #00e87912;
 }
-.card .icon {font-size:35px}
-.card h2 {font-size:20px}
-.card p {color:var(--muted);font-size:14px;line-height:1.7}
-.btn {
-  display:inline-block;
-  background:linear-gradient(90deg,#00a95f,#00ed91);
-  color:#002316;
-  padding:12px 20px;
-  border-radius:9px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:10px;
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--green);
+ box-shadow:0 0 22px #00e87925;
 }
-.section-title {
-  text-align:center;
-  color:var(--green);
-  margin:65px 0 25px;
+.icon{font-size:35px}
+.card h2{font-size:20px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.btn{
+ display:inline-block;
+ background:linear-gradient(90deg,#00a95f,#00ed91);
+ color:#002316;padding:12px 20px;
+ border-radius:9px;text-decoration:none;
+ font-weight:bold;margin-top:10px;
 }
-footer {
-  text-align:center;
-  padding:35px 15px;
-  margin-top:65px;
-  border-top:1px solid #14553c;
-  color:var(--muted);
-  font-size:13px;
+.info{
+ text-align:center;color:var(--muted);
+ line-height:1.8;padding:25px;
 }
-@media(max-width:600px) {
-  header {justify-content:center}
-  nav {text-align:center;line-height:2.5}
-  .hero {padding-top:55px}
+footer{
+ text-align:center;padding:35px 15px;
+ margin-top:65px;border-top:1px solid #14553c;
+ color:var(--muted);font-size:13px;
+}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{text-align:center;line-height:2.5}
+ .hero{padding-top:55px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <div class="logo">✚ FORENSIK <span>LBN</span></div>
-  <nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#instalasi">Instalasi</a>
-    <a href="#panduan">Panduan</a>
-    <a href="#informasi">Informasi</a>
-  </nav>
+ <div class="logo">✚ FORENSIK <span>SYSTEM</span></div>
+ <nav>
+  <a href="#beranda">Beranda</a>
+  <a href="#layanan">Layanan</a>
+  <a href="#panduan">Panduan</a>
+  <a href="#informasi">Informasi</a>
+ </nav>
 </header>
 
 <section class="hero" id="beranda">
-  <div class="status">● PORTAL INSTALASI RESMI</div>
-  <h1>FORENSIK <span>LBN</span></h1>
-  <h3>Pusat Instalasi Aplikasi Forensik LBN</h3>
-  <p>
-    Mudah • Aman • Terpercaya<br>
-    Satu pintu untuk instalasi dan informasi
-    aplikasi Forensik LBN.
-  </p>
+ <div class="status">● DIGITAL PLATFORM</div>
+ <h1>FORENSIK <span>SYSTEM</span></h1>
+ <h3>Pusat Data & Informasi Forensik-RS</h3>
+ <p>
+  Satu platform untuk akses aplikasi,<br>
+  informasi dan pengelolaan sistem forensik.
+ </p>
 </section>
 
 <main class="container">
-  <h2 class="section-title" id="instalasi">
-    PUSAT INSTALASI
-  </h2>
+ <h2 class="section-title" id="layanan">PUSAT LAYANAN</h2>
 
-  <div class="cards">
-    <article class="card">
-      <div class="icon">📱</div>
-      <h2>Android APK</h2>
-      <p>
-        Download aplikasi Forensik LBN
-        untuk perangkat Android.
-      </p>
-      <a class="btn" href="#informasi">
-        Download APK →
-      </a>
-    </article>
+ <div class="cards">
+  <article class="card">
+   <div class="icon">📱</div>
+   <h2>Android Application</h2>
+   <p>Instal aplikasi Forensik System pada perangkat Android.</p>
+   <a class="btn" href="#informasi">Download APK →</a>
+  </article>
 
-    <article class="card">
-      <div class="icon">🌐</div>
-      <h2>Web Application</h2>
-      <p>
-        Akses aplikasi Forensik LBN
-        melalui browser.
-      </p>
-      <a class="btn" href="#informasi">
-        Buka Aplikasi →
-      </a>
-    </article>
+  <article class="card">
+   <div class="icon">🌐</div>
+   <h2>Web Application</h2>
+   <p>Akses aplikasi melalui browser komputer maupun smartphone.</p>
+   <a class="btn" href="#informasi">Buka Aplikasi →</a>
+  </article>
 
-    <article class="card" id="panduan">
-      <div class="icon">📖</div>
-      <h2>Panduan Instalasi</h2>
-      <p>
-        Pelajari langkah-langkah
-        instalasi aplikasi.
-      </p>
-      <a class="btn" href="#informasi">
-        Lihat Panduan →
-      </a>
-    </article>
-  </div>
+  <article class="card" id="panduan">
+   <div class="icon">📖</div>
+   <h2>Panduan Penggunaan</h2>
+   <p>Petunjuk instalasi dan informasi penggunaan aplikasi.</p>
+   <a class="btn" href="#informasi">Lihat Panduan →</a>
+  </article>
+ </div>
 
-  <h2 class="section-title" id="informasi">
-    INFORMASI APLIKASI
-  </h2>
+ <h2 class="section-title" id="informasi">PUSAT INFORMASI</h2>
 
-  <div class="cards">
-    <article class="card">
-      <div class="icon">🛡️</div>
-      <h2>Keamanan</h2>
-      <p>Portal informasi instalasi Forensik LBN.</p>
-    </article>
+ <div class="cards">
+  <article class="card">
+   <div class="icon">🛡️</div>
+   <h2>Keamanan Sistem</h2>
+   <p>Informasi keamanan dan penggunaan platform.</p>
+  </article>
+  <article class="card">
+   <div class="icon">🔄</div>
+   <h2>Versi Aplikasi</h2>
+   <p>Informasi pembaruan dan versi aplikasi terbaru.</p>
+  </article>
+  <article class="card">
+   <div class="icon">📢</div>
+   <h2>Pengumuman</h2>
+   <p>Informasi terbaru dari administrator.</p>
+  </article>
+ </div>
 
-    <article class="card">
-      <div class="icon">🔄</div>
-      <h2>Versi Aplikasi</h2>
-      <p>Informasi versi aplikasi akan diperbarui.</p>
-    </article>
-
-    <article class="card">
-      <div class="icon">📢</div>
-      <h2>Pengumuman</h2>
-      <p>Informasi dan pemberitahuan aplikasi.</p>
-    </article>
-  </div>
+ <div class="info">
+  <h3>FORENSIK SYSTEM</h3>
+  Pusat Data & Informasi Forensik-RS
+ </div>
 </main>
 
 <footer>
-  <strong>FORENSIK LBN</strong><br><br>
-  Bersama untuk Pelayanan Kesehatan yang Lebih Baik.<br>
-  © 2026 Forensik LBN
+ <strong>FORENSIK SYSTEM</strong><br><br>
+ Digital Platform • Forensic Information System<br>
+ © 2026
 </footer>
-
 </body>
 </html>
