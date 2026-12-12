@@ -2,115 +2,282 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin - FORENSIK SYSTEM</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #edf2f7;
-    }
-    .login-box {
-      width: 100%;
-      max-width: 390px;
-      padding: 28px;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 5px 25px #00000015;
-    }
-    h2 { text-align: center; color: #173b63; }
-    .subtitle { text-align: center; color: #64748b; }
-    label { display: block; margin-top: 18px; font-weight: bold; }
-    input {
-      width: 100%;
-      padding: 13px;
-      margin-top: 7px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 22px;
-      border: 0;
-      border-radius: 8px;
-      color: white;
-      background: #173b63;
-      font-size: 16px;
-      font-weight: bold;
-    }
-    #status { margin-top: 16px; text-align: center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - FORENSIK SYSTEM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b}
+header{background:#173b63;color:white;padding:18px}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+h2{margin-top:0;color:#173b63}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+textarea{min-height:90px}
+button{padding:11px 16px;border:0;border-radius:7px;background:#173b63;color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button.danger{background:#b91c1c}
+button.secondary{background:#64748b}
+.item{border:1px solid #e2e8f0;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.item p{white-space:pre-wrap}
+small{color:#64748b}
+#app{display:none}
+#status{white-space:pre-wrap;margin-top:12px}
+</style>
 </head>
 <body>
-  <div class="login-box">
-    <h2>FORENSIK SYSTEM</h2>
-    <p class="subtitle">Administrator Login</p>
+<header>
+  <strong>FORENSIK SYSTEM</strong>
+  <div>Administrator Panel</div>
+</header>
 
+<main>
+  <section id="login" class="card">
+    <h2>Login Admin</h2>
     <form id="login-form">
-      <label>Email Admin</label>
-      <input id="email" type="email" required placeholder="Masukkan email">
-
+      <label>Email admin</label>
+      <input id="email" type="email" required>
       <label>Password</label>
-      <input id="password" type="password" required placeholder="Masukkan password">
-
+      <input id="password" type="password" required>
       <button type="submit">LOGIN ADMIN</button>
     </form>
+    <p id="login-status"></p>
+  </section>
 
-    <p id="status"></p>
-  </div>
+  <section id="app">
+    <div class="card">
+      <h2>Dashboard Administrator</h2>
+      <p id="welcome"></p>
+      <button id="logout" class="secondary">Logout</button>
+      <p id="status"></p>
+    </div>
 
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    <div class="card">
+      <h2>Kelola Pengumuman</h2>
+      <form id="announcement-form">
+        <label>Judul pengumuman</label>
+        <input id="a-title" required>
+        <label>Isi pengumuman</label>
+        <textarea id="a-body" required></textarea>
+        <label><input id="a-published" type="checkbox" checked style="width:auto"> Terbitkan sekarang</label>
+        <button type="submit">Simpan Pengumuman</button>
+      </form>
+      <div id="announcements-list"></div>
+    </div>
 
-    const supabase = createClient(
-      'https://dagmvuzxqioizovrjbcg.supabase.co',
-      'sb_publishable_0ue3pkTwaTtGoT-4bIFJeg_rLGQEx1z'
-    );
+    <div class="card">
+      <h2>Kelola Versi Aplikasi</h2>
+      <form id="version-form">
+        <label>Nomor versi</label>
+        <input id="v-version" placeholder="Contoh: 1.0.0" required>
+        <label>Platform</label>
+        <select id="v-platform">
+          <option value="Android">Android</option>
+          <option value="Web">Web</option>
+        </select>
+        <label>Link unduhan</label>
+        <input id="v-url" type="url" placeholder="https://..." required>
+        <label>Catatan rilis</label>
+        <textarea id="v-notes"></textarea>
+        <label><input id="v-published" type="checkbox" checked style="width:auto"> Terbitkan sekarang</label>
+        <button type="submit">Simpan Versi</button>
+      </form>
+      <div id="versions-list"></div>
+    </div>
 
-    const form = document.getElementById('login-form');
-    const status = document.getElementById('status');
+    <div class="card">
+      <h2>Kelola Panduan</h2>
+      <form id="guide-form">
+        <label>Judul panduan</label>
+        <input id="g-title" required>
+        <label>Isi panduan</label>
+        <textarea id="g-content" required></textarea>
+        <label>Urutan tampil</label>
+        <input id="g-order" type="number" value="1">
+        <label><input id="g-published" type="checkbox" checked style="width:auto"> Terbitkan sekarang</label>
+        <button type="submit">Simpan Panduan</button>
+      </form>
+      <div id="guides-list"></div>
+    </div>
+  </section>
+</main>
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-      status.textContent = 'Sedang memeriksa akun...';
+const supabase = createClient(
+  'https://dagmvuzxqioizovrjbcg.supabase.co',
+  'sb_publishable_0ue3pkTwaTtGoT-4bIFJeg_rLGQEx1z'
+);
 
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: document.getElementById('email').value.trim(),
-        password: document.getElementById('password').value
-      });
+const $ = id => document.getElementById(id);
+const loginBox = $('login');
+const app = $('app');
 
-      if (error) {
-        status.style.color = 'red';
-        status.textContent = 'Login gagal: ' + error.message;
-        return;
-      }
+function message(text, color = 'red') {
+  $('status').textContent = text;
+  $('status').style.color = color;
+}
 
-      const { data: profile, error: profileError } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', data.user.id)
-        .single();
+async function checkAdmin(user) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
 
-      if (profileError || profile.role !== 'admin') {
-        await supabase.auth.signOut();
-        status.style.color = 'red';
-        status.textContent = 'Akun ini tidak memiliki akses admin.';
-        return;
-      }
+  if (error || data?.role !== 'admin') {
+    await supabase.auth.signOut();
+    loginBox.style.display = 'block';
+    app.style.display = 'none';
+    $('login-status').textContent = 'Akun ini tidak memiliki akses admin.';
+    return;
+  }
 
-      status.style.color = 'green';
-      status.textContent = 'Login admin berhasil!';
-    });
-  </script>
+  loginBox.style.display = 'none';
+  app.style.display = 'block';
+  $('welcome').textContent = 'Login sebagai: ' + user.email;
+  await loadAll();
+}
+
+$('login-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  $('login-status').textContent = 'Memeriksa akun...';
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+
+  if (error) {
+    $('login-status').textContent = 'Login gagal: ' + error.message;
+    return;
+  }
+
+  await checkAdmin(data.user);
+});
+
+$('logout').addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  app.style.display = 'none';
+  loginBox.style.display = 'block';
+  $('login-status').textContent = 'Kamu sudah logout.';
+});
+
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  })[char]);
+}
+
+async function loadAll() {
+  message('Memuat data...');
+
+  const [ann, ver, gui] = await Promise.all([
+    supabase.from('announcements').select('*').order('created_at', {ascending:false}),
+    supabase.from('app_versions').select('*').order('created_at', {ascending:false}),
+    supabase.from('guides').select('*').order('sort_order', {ascending:true})
+  ]);
+
+  if (ann.error || ver.error || gui.error) {
+    message('Gagal memuat data. Periksa izin akses dan kebijakan RLS.');
+    return;
+  }
+
+  $('announcements-list').innerHTML = '<h3>Daftar Pengumuman</h3>' +
+    (ann.data.length ? ann.data.map(x => `
+      <div class="item">
+        <strong>${safe(x.title)}</strong>
+        <p>${safe(x.body)}</p>
+        <small>${x.is_published ? 'Terbit' : 'Draft'}</small><br>
+        <button class="danger" data-table="announcements" data-id="${safe(x.id)}">Hapus</button>
+      </div>`).join('') : '<small>Belum ada pengumuman.</small>');
+
+  $('versions-list').innerHTML = '<h3>Daftar Versi</h3>' +
+    (ver.data.length ? ver.data.map(x => `
+      <div class="item">
+        <strong>${safe(x.version)} - ${safe(x.platform)}</strong>
+        <p>${safe(x.release_notes)}</p>
+        <small>${x.is_published ? 'Terbit' : 'Draft'}</small><br>
+        <button class="danger" data-table="app_versions" data-id="${safe(x.id)}">Hapus</button>
+      </div>`).join('') : '<small>Belum ada versi aplikasi.</small>');
+
+  $('guides-list').innerHTML = '<h3>Daftar Panduan</h3>' +
+    (gui.data.length ? gui.data.map(x => `
+      <div class="item">
+        <strong>${safe(x.title)}</strong>
+        <p>${safe(x.content)}</p>
+        <small>${x.is_published ? 'Terbit' : 'Draft'} | Urutan ${safe(x.sort_order)}</small><br>
+        <button class="danger" data-table="guides" data-id="${safe(x.id)}">Hapus</button>
+      </div>`).join('') : '<small>Belum ada panduan.</small>');
+
+  message('Data berhasil dimuat.', 'green');
+}
+
+$('announcement-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const published = $('a-published').checked;
+  const { error } = await supabase.from('announcements').insert({
+    title: $('a-title').value.trim(),
+    body: $('a-body').value.trim(),
+    is_published: published,
+    published_at: published ? new Date().toISOString() : null
+  });
+  if (error) return message('Gagal menyimpan pengumuman: ' + error.message);
+  event.target.reset();
+  $('a-published').checked = true;
+  await loadAll();
+});
+
+$('version-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const { error } = await supabase.from('app_versions').insert({
+    version: $('v-version').value.trim(),
+    platform: $('v-platform').value,
+    download_url: $('v-url').value.trim(),
+    release_notes: $('v-notes').value.trim(),
+    is_published: $('v-published').checked
+  });
+  if (error) return message('Gagal menyimpan versi: ' + error.message);
+  event.target.reset();
+  $('v-published').checked = true;
+  await loadAll();
+});
+
+$('guide-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const { error } = await supabase.from('guides').insert({
+    title: $('g-title').value.trim(),
+    content: $('g-content').value.trim(),
+    sort_order: Number($('g-order').value) || 1,
+    is_published: $('g-published').checked
+  });
+  if (error) return message('Gagal menyimpan panduan: ' + error.message);
+  event.target.reset();
+  $('g-order').value = 1;
+  $('g-published').checked = true;
+  await loadAll();
+});
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest('button[data-table]');
+  if (!button) return;
+
+  if (!confirm('Yakin ingin menghapus data ini?')) return;
+
+  const { error } = await supabase
+    .from(button.dataset.table)
+    .delete()
+    .eq('id', button.dataset.id);
+
+  if (error) return message('Gagal menghapus: ' + error.message);
+  await loadAll();
+});
+
+const { data: sessionData } = await supabase.auth.getSession();
+if (sessionData.session?.user) {
+  await checkAdmin(sessionData.session.user);
+}
+</script>
 </body>
 </html>
