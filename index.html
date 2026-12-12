@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensik LBN | Portal Instalasi</title>
+<style>
+:root {
+  --bg:#03110e;
+  --panel:#0a211b;
+  --green:#00e889;
+  --text:#eafff5;
+  --muted:#9bbcaf;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#103c2b,var(--bg) 55%);
+  color:var(--text);
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  border-bottom:1px solid #14553c;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:22px;font-weight:bold}
+.logo span {color:var(--green)}
+nav a {
+  color:var(--text);
+  text-decoration:none;
+  margin:0 10px;
+  font-size:14px;
+}
+.hero {
+  text-align:center;
+  padding:85px 20px 65px;
+}
+.hero small {color:var(--green);letter-spacing:3px}
+h1 {font-size:clamp(34px,6vw,58px);margin:18px 0}
+h1 span {color:var(--green)}
+.hero p {color:var(--muted);line-height:1.8}
+.status {
+  display:inline-block;
+  padding:8px 16px;
+  border:1px solid #087a4d;
+  border-radius:30px;
+  color:var(--green);
+  font-size:12px;
+}
+.container {max-width:1100px;margin:auto;padding:20px}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card {
+  background:linear-gradient(145deg,#102b22,#061610);
+  border:1px solid #126341;
+  border-radius:16px;
+  padding:26px;
+  box-shadow:0 0 18px #00e87912;
+}
+.card .icon {font-size:35px}
+.card h2 {font-size:20px}
+.card p {color:var(--muted);font-size:14px;line-height:1.7}
+.btn {
+  display:inline-block;
+  background:linear-gradient(90deg,#00a95f,#00ed91);
+  color:#002316;
+  padding:12px 20px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:10px;
+}
+.section-title {
+  text-align:center;
+  color:var(--green);
+  margin:65px 0 25px;
+}
+footer {
+  text-align:center;
+  padding:35px 15px;
+  margin-top:65px;
+  border-top:1px solid #14553c;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:600px) {
+  header {justify-content:center}
+  nav {text-align:center;line-height:2.5}
+  .hero {padding-top:55px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✚ FORENSIK <span>LBN</span></div>
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#instalasi">Instalasi</a>
+    <a href="#panduan">Panduan</a>
+    <a href="#informasi">Informasi</a>
+  </nav>
+</header>
+
+<section class="hero" id="beranda">
+  <div class="status">● PORTAL INSTALASI RESMI</div>
+  <h1>FORENSIK <span>LBN</span></h1>
+  <h3>Pusat Instalasi Aplikasi Forensik LBN</h3>
+  <p>
+    Mudah • Aman • Terpercaya<br>
+    Satu pintu untuk instalasi dan informasi
+    aplikasi Forensik LBN.
+  </p>
+</section>
+
+<main class="container">
+  <h2 class="section-title" id="instalasi">
+    PUSAT INSTALASI
+  </h2>
+
+  <div class="cards">
+    <article class="card">
+      <div class="icon">📱</div>
+      <h2>Android APK</h2>
+      <p>
+        Download aplikasi Forensik LBN
+        untuk perangkat Android.
+      </p>
+      <a class="btn" href="#informasi">
+        Download APK →
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="icon">🌐</div>
+      <h2>Web Application</h2>
+      <p>
+        Akses aplikasi Forensik LBN
+        melalui browser.
+      </p>
+      <a class="btn" href="#informasi">
+        Buka Aplikasi →
+      </a>
+    </article>
+
+    <article class="card" id="panduan">
+      <div class="icon">📖</div>
+      <h2>Panduan Instalasi</h2>
+      <p>
+        Pelajari langkah-langkah
+        instalasi aplikasi.
+      </p>
+      <a class="btn" href="#informasi">
+        Lihat Panduan →
+      </a>
+    </article>
+  </div>
+
+  <h2 class="section-title" id="informasi">
+    INFORMASI APLIKASI
+  </h2>
+
+  <div class="cards">
+    <article class="card">
+      <div class="icon">🛡️</div>
+      <h2>Keamanan</h2>
+      <p>Portal informasi instalasi Forensik LBN.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">🔄</div>
+      <h2>Versi Aplikasi</h2>
+      <p>Informasi versi aplikasi akan diperbarui.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">📢</div>
+      <h2>Pengumuman</h2>
+      <p>Informasi dan pemberitahuan aplikasi.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <strong>FORENSIK LBN</strong><br><br>
+  Bersama untuk Pelayanan Kesehatan yang Lebih Baik.<br>
+  © 2026 Forensik LBN
+</footer>
+
+</body>
+</html>
