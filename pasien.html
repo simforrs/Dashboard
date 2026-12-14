@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Pasien | FORENSIK SYSTEM</title>
+<style>
+:root {
+  --bg:#07110d;
+  --panel:#0d1c15;
+  --panel2:#12251a;
+  --green:#16c76b;
+  --text:#e6f4eb;
+  --muted:#91a99a;
+  --border:#234632;
+  --red:#f87171;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px 5%;background:#0b1911;
+  border-bottom:1px solid var(--border);
+}
+.brand{font-size:21px;font-weight:bold;color:var(--green)}
+.subtitle{font-size:12px;color:var(--muted);margin-top:5px}
+main{max-width:1200px;margin:auto;padding:25px 18px}
+.top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+}
+h2{margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px}
+button{
+  border:0;border-radius:7px;padding:11px 16px;
+  cursor:pointer;font-weight:bold;
+}
+.primary{background:var(--green);color:#052012}
+.secondary{background:var(--panel2);color:var(--text);
+  border:1px solid var(--border)}
+.danger{background:#401b1b;color:#fecaca}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:22px 0;
+}
+.stat,.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:11px;padding:17px;
+}
+.stat strong{display:block;font-size:25px;color:var(--green)}
+.stat span{font-size:12px;color:var(--muted)}
+.toolbar{
+  display:flex;gap:10px;margin:15px 0;flex-wrap:wrap
+}
+input,select,textarea{
+  width:100%;padding:11px;background:#08150e;
+  color:var(--text);border:1px solid var(--border);
+  border-radius:7px;font-size:14px;
+}
+.search{flex:1;min-width:220px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{
+  text-align:left;padding:13px 11px;
+  border-bottom:1px solid var(--border);font-size:13px;
+}
+th{color:var(--green);font-size:12px}
+.table-wrap{overflow-x:auto}
+.action{display:flex;gap:6px}
+.action button{padding:7px 10px;font-size:12px}
+.badge{
+  padding:5px 8px;border-radius:5px;
+  background:#153b27;color:#72e7a2;font-size:11px
+}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000b;z-index:5;overflow:auto;padding:20px;
+}
+.modal-content{
+  max-width:650px;margin:20px auto;background:var(--panel);
+  border:1px solid var(--border);border-radius:12px;padding:22px;
+}
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:13px
+}
+.field{margin-bottom:13px}
+.field label{
+  display:block;font-size:12px;color:var(--muted);margin-bottom:7px
+}
+.full{grid-column:1/-1}
+.modal-actions{
+  display:flex;justify-content:flex-end;gap:9px;margin-top:15px
+}
+.detail-row{padding:12px 0;border-bottom:1px solid var(--border)}
+.detail-row small{color:var(--muted);display:block;margin-bottom:5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">FORENSIK SYSTEM</div>
+  <div class="subtitle">Pusat Data & Informasi Forensik-RS</div>
+</header>
+
+<main>
+  <div class="top">
+    <div>
+      <h2>Data Pasien</h2>
+      <div class="muted">Manajemen identitas pasien forensik</div>
+    </div>
+    <button class="primary" onclick="openForm()">+ Tambah Pasien</button>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <strong id="total">2</strong>
+      <span>Total pasien simulasi</span>
+    </div>
+    <div class="stat">
+      <strong id="male">1</strong>
+      <span>Laki-laki</span>
+    </div>
+    <div class="stat">
+      <strong id="female">1</strong>
+      <span>Perempuan</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Daftar Pasien</h3>
+    <div class="toolbar">
+      <input class="search" id="search"
+        placeholder="Cari nomor RM atau nama pasien..."
+        oninput="render()">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>NO.</th>
+            <th>NO. RM</th>
+            <th>NAMA PASIEN</th>
+            <th>JENIS KELAMIN</th>
+            <th>NIK</th>
+            <th>AKSI</th>
+          </tr>
+        </thead>
+        <tbody id="patientList"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="empty" style="display:none">
+      Data pasien tidak ditemukan.
+    </p>
+  </section>
+</main>
+
+<div class="modal" id="formModal">
+  <div class="modal-content">
+    <h3 id="formTitle">Tambah Pasien</h3>
+    <p class="muted">Gunakan data fiktif untuk pengujian.</p>
+
+    <form id="patientForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nomor Rekam Medis (RM)</label>
+          <input id="rm" required maxlength="30">
+        </div>
+        <div class="field">
+          <label>Nama Lengkap</label>
+          <input id="name" required maxlength="150">
+        </div>
+        <div class="field">
+          <label>NIK (16 digit simulasi)</label>
+          <input id="nik" inputmode="numeric"
+            maxlength="16" pattern="[0-9]{16}"
+            placeholder="16 digit angka" required>
+        </div>
+        <div class="field">
+          <label>Jenis Kelamin</label>
+          <select id="gender" required>
+            <option value="">Pilih</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tanggal Lahir</label>
+          <input type="date" id="dob" required>
+        </div>
+        <div class="field full">
+          <label>Alamat Lengkap</label>
+          <textarea id="address" rows="3" required></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary"
+          onclick="closeForm()">Batal</button>
+        <button type="submit" class="primary">Simpan Simulasi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="detailModal">
+  <div class="modal-content">
+    <h3>Detail Pasien</h3>
+    <div id="detailContent"></div>
+    <div class="modal-actions">
+      <button class="secondary" onclick="closeDetail()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  FORENSIK SYSTEM © 2026 — DEMO MODUL DATA PASIEN
+  <br>Data simulasi, bukan untuk penggunaan klinis.
+</footer>
+
+<script>
+let patients = [
+  {
+    id:1,rm:"RM-DEMO-001",name:"Pasien Contoh Satu",
+    nik:"0000000000000001",gender:"Laki-laki",
+    dob:"1990-01-01",address:"Alamat simulasi pertama"
+  },
+  {
+    id:2,rm:"RM-DEMO-002",name:"Pasien Contoh Dua",
+    nik:"0000000000000002",gender:"Perempuan",
+    dob:"1995-05-10",address:"Alamat simulasi kedua"
+  }
+];
+
+function maskNik(nik){
+  return nik.slice(0,11)+"*****";
+}
+
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const filtered=patients.filter(p=>
+    p.rm.toLowerCase().includes(q) ||
+    p.name.toLowerCase().includes(q)
+  );
+
+  document.getElementById("patientList").innerHTML=
+    filtered.map((p,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td>${escapeHTML(p.rm)}</td>
+        <td>${escapeHTML(p.name)}</td>
+        <td>${escapeHTML(p.gender)}</td>
+        <td>${maskNik(p.nik)}</td>
+        <td>
+          <div class="action">
+            <button class="secondary" onclick="detail(${p.id})">Detail</button>
+            <button class="primary" onclick="editPatient(${p.id})">Edit</button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+
+  document.getElementById("empty").style.display=
+    filtered.length ? "none":"block";
+
+  document.getElementById("total").textContent=patients.length;
+  document.getElementById("male").textContent=
+    patients.filter(p=>p.gender==="Laki-laki").length;
+  document.getElementById("female").textContent=
+    patients.filter(p=>p.gender==="Perempuan").length;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function openForm(){
+  document.getElementById("patientForm").reset();
+  document.getElementById("editId").value="";
+  document.getElementById("formTitle").textContent="Tambah Pasien";
+  document.getElementById("formModal").style.display="block";
+}
+
+function closeForm(){
+  document.getElementById("formModal").style.display="none";
+}
+
+function editPatient(id){
+  const p=patients.find(x=>x.id===id);
+  if(!p)return;
+  openForm();
+  document.getElementById("formTitle").textContent="Edit Pasien";
+  document.getElementById("editId").value=p.id;
+  document.getElementById("rm").value=p.rm;
+  document.getElementById("name").value=p.name;
+  document.getElementById("nik").value=p.nik;
+  document.getElementById("gender").value=p.gender;
+  document.getElementById("dob").value=p.dob;
+  document.getElementById("address").value=p.address;
+}
+
+document.getElementById("patientForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const id=document.getElementById("editId").value;
+  const data={
+    id:id ? Number(id):Date.now(),
+    rm:document.getElementById("rm").value.trim(),
+    name:document.getElementById("name").value.trim(),
+    nik:document.getElementById("nik").value.trim(),
+    gender:document.getElementById("gender").value,
+    dob:document.getElementById("dob").value,
+    address:document.getElementById("address").value.trim()
+  };
+
+  if(patients.some(p=>p.rm.toLowerCase()===data.rm.toLowerCase() && p.id!==data.id)){
+    alert("Nomor RM sudah digunakan.");
+    return;
+  }
+
+  if(id){
+    patients=patients.map(p=>p.id===data.id?data:p);
+  }else{
+    patients.push(data);
+  }
+
+  closeForm();
+  render();
+  alert("Data simulasi berhasil disimpan di halaman ini.");
+});
+
+function detail(id){
+  const p=patients.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById("detailContent").innerHTML=`
+    <div class="detail-row"><small>Nomor RM</small>${escapeHTML(p.rm)}</div>
+    <div class="detail-row"><small>Nama Lengkap</small>${escapeHTML(p.name)}</div>
+    <div class="detail-row"><small>NIK tersamarkan</small>${maskNik(p.nik)}</div>
+    <div class="detail-row"><small>Jenis Kelamin</small>${escapeHTML(p.gender)}</div>
+    <div class="detail-row"><small>Tanggal Lahir</small>${escapeHTML(p.dob)}</div>
+    <div class="detail-row"><small>Alamat</small>${escapeHTML(p.address)}</div>
+  `;
+  document.getElementById("detailModal").style.display="block";
+}
+
+function closeDetail(){
+  document.getElementById("detailModal").style.display="none";
+}
+
+render();
+</script>
+</body>
+</html>
